@@ -18,6 +18,14 @@ def formal_collection_reset_mode(checkpoint,passport):
         assert training_mode in ('uniform_reference','formal_episode_start'), 'Unregistered training mode'
         if training_mode=='formal_episode_start':
             assert cfg.get('scientific_revision')==4 and cfg.get('training_memory')=='original', 'Formal-start policy must retain its authorized fourth-revision provenance'
+    elif version==3:
+        from a1_reference_training_protocol import validate_configuration
+        expected=validate_configuration(cfg)
+        assert not cfg["smoke"] and cfg["quality_passports_allowed"]
+        assert passport.get("collection_protocol")==FROZEN_COLLECTION_PROTOCOL
+        assert passport.get("reset_mode")=="uniform_reference"
+        assert passport.get("training_reset_mode")==training_mode
+        assert passport.get("training_reset_protocol")==expected
     else:
         raise ValueError('Unsupported quality-passport schema version')
     return 'uniform_reference'

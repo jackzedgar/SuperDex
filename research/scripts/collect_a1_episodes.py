@@ -23,13 +23,16 @@ def main():
   assert passport['probe40_frozen'] and passport.get('formal') is True and a.task in passport['task_ids']
   # Training provenance and the frozen collection protocol are checked after loading the checkpoint.
  else:assert a.output.resolve().is_relative_to(RUN),'Smoke episodes cannot be mixed into formal dataset'
+ # Validate policy provenance on CPU before either execution path creates a GPU world.
+ checkpoint=torch.load(a.checkpoint,map_location='cpu',weights_only=False)
+ training_mode=checkpoint.get('configuration',{}).get('reset_mode','adaptive_anchor')
+ if not a.smoke:
+  assert checkpoint.get('formal') is True and not checkpoint.get('smoke',False),'Smoke or unverified checkpoints cannot write formal data'
+ collection_mode=training_mode if a.smoke else formal_collection_reset_mode(checkpoint,passport)
  if a.independent_worlds==8:
   torch.set_num_threads(1)
   # Existing checkpoint/quality/frozen-probe/task gates above also protect this
   # execution path. Do not build GPU environments before those gates pass.
-  checkpoint=torch.load(a.checkpoint,map_location='cpu',weights_only=False)
-  training_mode=checkpoint.get('configuration',{}).get('reset_mode','adaptive_anchor')
-  collection_mode=training_mode if a.smoke else formal_collection_reset_mode(checkpoint,passport)
   assert collection_mode=='uniform_reference','Independent-world collection preserves the frozen uniform reference protocol'
   from a1_collection_original_pool import CollectionPool
   policy=CollectorPolicy().cuda();policy.load_state_dict(checkpoint['policy'])
@@ -44,12 +47,11 @@ def main():
   summary=pool.collect(a.controls,lambda:stop,progress);summary['policy_checkpoint_sha256']=checkpoint_sha
   write(a.output/'summary.json',summary);print(json.dumps(summary,indent=2),flush=True);return
  env=A1Env(ROOT/'data/a1_processed/tasks'/a.task);policy=CollectorPolicy().to(env.device)
- checkpoint=torch.load(a.checkpoint,map_location='cpu',weights_only=False);policy.load_state_dict(checkpoint['policy'])
+ policy.load_state_dict(checkpoint['policy'])
  for param in policy.parameters():param.requires_grad_(False)
  policy.logstd.fill_(math.log(.1));policy.eval()
- reset_mode=checkpoint.get('configuration',{}).get('reset_mode','adaptive_anchor')
- training_reset_mode=reset_mode
- if not a.smoke:reset_mode=formal_collection_reset_mode(checkpoint,passport)
+ reset_mode=collection_mode
+ training_reset_mode=training_mode
  runner=Runner(env,policy,a.seed,reset_mode=reset_mode)
  if 'sampler' in checkpoint:runner.sampler.load_state_dict(checkpoint['sampler'])
  if 'samplers' in checkpoint:runner.sampler.load_state_dict(checkpoint['samplers'][a.task])

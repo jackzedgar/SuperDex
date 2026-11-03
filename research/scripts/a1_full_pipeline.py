@@ -53,7 +53,7 @@ def collect():
   for gpu in idle_gpus():
    if gpu in running or not queue:continue
    job=queue.pop(0);key=hashlib.sha256(job['task'].encode()).hexdigest()[:10];name=f"data_q{job['quality']}_{key}_{job['attempt']:03d}"
-   cmd=['python','scripts/collect_a1_episodes.py','--task',job['task'],'--quality',job['quality'],'--checkpoint',str(job['checkpoint']),'--passport',str(job['passport']),'--controls','100000','--seed',str(job['seed']),'--output',str(job['path'])]
+   cmd=['python','scripts/collect_a1_episodes.py','--task',job['task'],'--quality',job['quality'],'--checkpoint',str(job['checkpoint']),'--passport',str(job['passport']),'--controls','100000','--seed',str(job['seed']),'--output',str(job['path']),'--independent-worlds','8']
    running[gpu]=(launch(name,gpu,9000,'collection',cmd),job)
    time.sleep(2)
   status('COLLECTING_FORMAL_DATA',completed_shards=len(complete),queued_shards=len(queue),running={str(g):dict(task=j['task'],quality=j['quality']) for g,(p,j) in running.items()},completed_controls=sum(r['real_dataset_controls'] for r in complete),wall_seconds=time.monotonic()-started)
@@ -100,7 +100,8 @@ def final_if_development_passes(runs):
    cmd=['python','scripts/evaluate_a1_final.py','--checkpoint',str(checkpoint),'--manifest','data/a1_dataset/v1/frozen_manifest.json','--decision',str(decision),'--run',run]
    running[gpu]=(launch(run,gpu,3600,'evaluation',cmd),run);time.sleep(2)
   status('LOCKED_FINAL_EVALUATION',completed=done,queued=len(queue));time.sleep(30)
- status('INITIAL_FULL_A1_EXECUTION_COMPLETE_ANALYSIS_PENDING',evaluations=done,formal_G1_claim=False,reason='All scheduled runs complete; aggregate uncertainty, per-object failures, costs and final scientific judgment still required. No automatic positive conclusion.')
+ cpu(['scripts/a1_final_aggregation.py','--manifest','data/a1_dataset/v1/frozen_manifest.json','--decision',str(decision),'--evaluations',*[str(RUN/name) for name in done],'--output',str(ROOT/'reports/a1_full_final_aggregate_v1.json')],'aggregate_full_A1_final')
+ status('INITIAL_FULL_A1_EVIDENCE_AGGREGATED_REVIEW_PENDING',evaluations=done,aggregate='reports/a1_full_final_aggregate_v1.json',formal_G1_claim=False,reason='Six final evaluations and paired uncertainty aggregated; review collector provenance, costs, absolute G1 and W1 benefit before scientific conclusion.')
 def main():
  global RUNNAME
  parser=argparse.ArgumentParser();parser.add_argument('--collector-run',default=RUNNAME);args=parser.parse_args();RUNNAME=args.collector_run
