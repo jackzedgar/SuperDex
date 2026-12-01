@@ -1,0 +1,7 @@
+{
+  "gpu_seconds_cap": 1216800,
+  "phase28_seconds": 900,
+  "donor": "revision25_lownoise_learningrate_continuation",
+  "user_instruction": "User authorized sustained full A1 and reasonable adjustment of estimated GPUH; reallocate900seconds of ended phase25 slack without total cap increase.",
+  "formal_budgets_and_scientific_thresholds_unchanged": true
+}

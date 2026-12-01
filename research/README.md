@@ -53,3 +53,21 @@ Git history are not included. Credentials must stay outside Git. Authenticate
 locally with SSH or the connected GitHub integration.
 
 The existing project website is retained at repository root.
+
+## Additional sources (2026-12-01)
+
+The Stage 0-2, Stage 3 and Stage 4 code lives in `stage012_20261103/`, `stage3_20261107/` and
+`stage4_20261119/`. In addition, code that existed only on the machines was added without changing
+any file already in this repository (where a machine held an older copy of a file published here,
+the published version was kept):
+
+- Lambda working tree after `a55d268` (uncommitted there): the per-phase script directories
+  (`*_scripts_20261031/`, `*_scripts_20261101/`), new `configs/`, `tests/` and `stage012_20261103/`
+  launchers.
+- pro5000 deployment copies: environment setup and launch scripts at the root (`setup_env.sh`,
+  `run_rebuild.sh`, `run_bench.sh`, `run_w0.sh`, `pro_reqs.txt`, `nccl_t.py`) and a few job helpers
+  in `stage012_20261103/` and `stage4_20261119/`.
+- 1202a deployment copy: `stage3_20261107/run_fetch.sh`.
+
+Experiment outputs (`runs/`, `reports/`, `results/`, queues and logs), datasets, assets, environments,
+third-party references and working notes are not included.

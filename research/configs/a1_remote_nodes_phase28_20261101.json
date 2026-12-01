@@ -1,0 +1,65 @@
+{
+  "global_cap_seconds": 1216800,
+  "maximum_single_validation_seconds": 300,
+  "authorization_files": [
+    "reports/a1_multinode_authorization_20261030.json",
+    "configs/a1_execution_authorization_phase27_20261101.json",
+    "configs/a1_execution_authorization_phase28_20261101.json"
+  ],
+  "allowed_scripts": [
+    "phase28_scripts_20261101/run_phase28_collection_pilot.py"
+  ],
+  "nodes": {
+    "source": {
+      "hostname": "ThinkStation-P920-06",
+      "account": "root",
+      "gpus": {
+        "0": "GPU-810d1bb5-dcdc-3d20-c3c5-22bffb1fcf9d"
+      },
+      "working_directory": "/lost+found/nvme/dexmimic/superdex/runs/a1_remote_20261030/workspace",
+      "python": "/lost+found/nvme/dexmimic/superdex/.venv-mjw/bin/python",
+      "allow_shared_gpu": false,
+      "max_process_gpu_mib": 4096,
+      "free_gpu_floor_mib": 8192
+    },
+    "1202a": {
+      "hostname": "mathhpavw1202a.math.umd.edu",
+      "account": "sun1245",
+      "gpus": {
+        "0": "GPU-7a12eb3a-1eec-3d21-9b83-c1271f219248"
+      },
+      "working_directory": "/tmp/sun1245-superdex-a1-20261030/workspace",
+      "python": "/tmp/sun1245-superdex-a1-20261030/.venv-mjw-portable/bin/python",
+      "allow_shared_gpu": true,
+      "max_process_gpu_mib": 4096,
+      "free_gpu_floor_mib": 8192
+    },
+    "1202b": {
+      "hostname": "mathhpavw1202b.math.umd.edu",
+      "account": "sun1245",
+      "gpus": {
+        "5": "GPU-87c988cb-8208-5bf6-b4cc-c23a5e61c6f7",
+        "7": "GPU-6ecd705f-3ecb-c8ab-b47c-a5749d99efaf",
+        "6": "GPU-09c86312-6fc8-ab72-1780-a74f7c1d876c",
+        "0": "GPU-4fba081e-739a-acdd-572f-112df4e8f725"
+      },
+      "working_directory": "/tmp/sun1245-superdex-a1-20261030/workspace",
+      "python": "/tmp/sun1245-superdex-a1-20261030/.venv-mjw-portable/bin/python",
+      "allow_shared_gpu": true,
+      "max_process_gpu_mib": 8192,
+      "free_gpu_floor_mib": 8192
+    },
+    "1202c": {
+      "hostname": "mathhpavw1202c.math.umd.edu",
+      "account": "sun1245",
+      "gpus": {
+        "4": "GPU-8b9593e0-5540-a2a1-645d-1b9b95bc356c"
+      },
+      "working_directory": "/tmp/sun1245-superdex-a1-20261030/workspace",
+      "python": "/tmp/sun1245-superdex-a1-20261030/.venv-mjw-portable/bin/python",
+      "allow_shared_gpu": true,
+      "max_process_gpu_mib": 4096,
+      "free_gpu_floor_mib": 8192
+    }
+  }
+}

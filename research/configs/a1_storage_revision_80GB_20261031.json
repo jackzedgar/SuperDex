@@ -1,0 +1,48 @@
+{
+  "status": "AUTHORIZED",
+  "source_authorization_sha256": "ee1a1b3787f4fa0a068d7fcb662ca58fb2dcf351f84ea7e73ccc51dec1223e5e",
+  "original_output_cap_bytes": 60000000000,
+  "original_filesystem_free_floor_bytes": 5000000000,
+  "new_output_cap_bytes": 80000000000,
+  "new_filesystem_free_floor_bytes": 10000000000,
+  "GPU_cap_seconds_unchanged": 1188000,
+  "guarded_paths_unchanged": true,
+  "existing_experiments_untouched": true,
+  "delete_any_data": false,
+  "scope": "Future Lambda A1 formal collection/model/evaluation processes using a separately versioned supervisor; original and active supervisors stay unchanged",
+  "forecast": {
+    "status": "FORMAL_CAPACITY_REQUIRES_RESOLUTION_BEFORE_COLLECTION",
+    "observed_current_guarded_bytes": 29005914864,
+    "observed_filesystem_free_bytes": 61458157568,
+    "original_output_cap_bytes": 60000000000,
+    "original_free_floor_bytes": 5000000000,
+    "measured_full40_data_forecast_bytes": 33003997005.639423,
+    "six_model_retained_checkpoint_tensor_bytes": 5374678464,
+    "central_total_bytes": 67384590333.63942,
+    "data_margin_fraction": 0.25,
+    "total_with_data_margin_bytes": 75635589585.04929,
+    "extra_unmeasured_outputs": [
+      "Evaluation reports andcompressed metrics",
+      "Compiler caches",
+      "Serialization overhead",
+      "Futurecollector checkpoints andquality artifacts"
+    ],
+    "candidate_future_output_cap_bytes": 80000000000,
+    "candidate_future_free_floor_bytes": 10000000000,
+    "candidate_only": true,
+    "resource_limits_changed": false,
+    "formal_collection_started": false,
+    "evidence": {
+      "sample": "Existing40task original-physics collection smoke; equal100kcontrolspertaskx3quality",
+      "checkpoint_schedule": "Initial checkpoint,250/500/1000/1500/2000,latest andfinal; eight files per model; sixmodels",
+      "limitations": "Current parent-smoke byte rates are a forecast,notfuturequalified-policymeasurements. Re-measure afterqualifiedpolicies andcheck then-currentdisk/projectsize.80GBisacandidateonly; current60GBauthorization/config andsupervisorsremainunchanged. No cleanup orremovalofexisting evidence."
+    },
+    "next": "Beforeformalcollection,prepareanexplicitstorageallocationwiththen-currentqualified-policymeasurementsandresourceauthorization; use authorizedworkstations as appropriate. Do not reduce12Mcontrols,qualitybands,modelsorG1 tofit60GB.",
+    "full_A1_complete": false
+  },
+  "source_budget_sha256": "eedf7b1bfb7371a6203087f7eaa99ff570dcb5e8665f919aa5b1667630e7be2f",
+  "approved": true,
+  "candidate_budget_sha256": "85c575e81c089817c615e420c8ec2512009aebd09e730be0c9ed51146c74dc63",
+  "authorization": "User explicitly approved80GB output cap and10GB minimum free space in this chat;330GPUh unchanged",
+  "authorization_observed_date_beijing": "2026-10-31"
+}

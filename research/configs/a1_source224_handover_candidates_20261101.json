@@ -1,0 +1,144 @@
+{
+  "status": "SOURCE_PROXY_CANDIDATES_BEFORE_KINEMATIC_OR_PHYSICAL_TEST",
+  "candidates": [
+    {
+      "clip": "clip-000728",
+      "object_id": 22,
+      "object_uid": "27078911029651",
+      "object_name": "dumbbell_5lb",
+      "start_frame": 0,
+      "end_frame": 149,
+      "duration_s": 4.966666667,
+      "translation_extent_mm": 912.6904463667341,
+      "object_rotation_extent_deg": 179.4566812674231,
+      "wrist_relative_rotation_extent_deg": 178.7778393449741,
+      "right_two_tip_proximity_fraction": 0.22,
+      "left_two_tip_proximity_fraction": 0.8533333333333334,
+      "bimanual_proximity_fraction": 0.07333333333333333,
+      "early_hand_proximity": [
+        0.0,
+        1.0
+      ],
+      "late_hand_proximity": [
+        0.8666666666666667,
+        0.26666666666666666
+      ],
+      "candidate_strata": [
+        "bimanual_handover_candidate"
+      ],
+      "tool_use_status": "Requires source activity evidence/visual annotation; proximity alone is insufficient",
+      "mass_status": "Not measured or provided by source metadata",
+      "source_only_no_physics_or_policy_claim": true,
+      "source": "hot3d",
+      "stratum": "bimanual_handover",
+      "hands": [
+        "right",
+        "left"
+      ],
+      "object_key": "hot3d_000022",
+      "task_id": "bimanual_handover_clip-000728_o022_f000-149_rv2_src224_20261101",
+      "original_task_id": "bimanual_handover_clip-000728_o022_f000-149",
+      "retarget_version": 2,
+      "source_annotations": "data/a1_sources/hot3d/clip-000728/annotations.json.gz",
+      "source_receipt": "data/a1_sources/hot3d/clip-000728/source_receipt.json",
+      "source_rank_sha256": "488448a1895a830005d9ecb9ee1637fc764d2f065c1bfda33d303a55ccb450b4",
+      "qualification_status": "NOT_QUALIFIED_SOURCE_PROXY_CANDIDATE",
+      "source_proxy_task_id": "bimanual_handover_clip-000728_o022_f000-149_rv2",
+      "source_annotations_sha256": "b01cc620755c2a640119cce7f8aafc174afa20f0b3e379664ab49fb18a5c6094"
+    },
+    {
+      "clip": "clip-000612",
+      "object_id": 24,
+      "object_uid": "5462893327580",
+      "object_name": "cellphone",
+      "start_frame": 30,
+      "end_frame": 89,
+      "duration_s": 1.9666666670000001,
+      "translation_extent_mm": 168.45620181607111,
+      "object_rotation_extent_deg": 130.6269040166426,
+      "wrist_relative_rotation_extent_deg": 160.45792117136992,
+      "right_two_tip_proximity_fraction": 0.75,
+      "left_two_tip_proximity_fraction": 0.6,
+      "bimanual_proximity_fraction": 0.35,
+      "early_hand_proximity": [
+        0.0,
+        1.0
+      ],
+      "late_hand_proximity": [
+        1.0,
+        0.0
+      ],
+      "candidate_strata": [
+        "bimanual_handover_candidate"
+      ],
+      "tool_use_status": "Requires source activity evidence/visual annotation; proximity alone is insufficient",
+      "mass_status": "Not measured or provided by source metadata",
+      "source_only_no_physics_or_policy_claim": true,
+      "source": "hot3d",
+      "stratum": "bimanual_handover",
+      "hands": [
+        "right",
+        "left"
+      ],
+      "object_key": "hot3d_000024",
+      "task_id": "bimanual_handover_clip-000612_o024_f030-089_rv2_src224_20261101",
+      "original_task_id": "bimanual_handover_clip-000612_o024_f030-089",
+      "retarget_version": 2,
+      "source_annotations": "data/a1_sources/hot3d/clip-000612/annotations.json.gz",
+      "source_receipt": "data/a1_sources/hot3d/clip-000612/source_receipt.json",
+      "source_rank_sha256": "6303f45e1650faa276a956f54c073c108f317759bccc8df3417d0168532e36ef",
+      "qualification_status": "NOT_QUALIFIED_SOURCE_PROXY_CANDIDATE",
+      "source_proxy_task_id": "bimanual_handover_clip-000612_o024_f030-089_rv2",
+      "source_annotations_sha256": "3f0f1673306f5f8b2f72662d5cf5d32080835fe0773cf99dd1484712ecc5491f"
+    },
+    {
+      "clip": "clip-000058",
+      "object_id": 23,
+      "object_uid": "111305855142671",
+      "object_name": "aria_small",
+      "start_frame": 30,
+      "end_frame": 89,
+      "duration_s": 1.9666666670000001,
+      "translation_extent_mm": 458.57860334476044,
+      "object_rotation_extent_deg": 89.46290810030082,
+      "wrist_relative_rotation_extent_deg": 141.0433252640021,
+      "right_two_tip_proximity_fraction": 0.8333333333333334,
+      "left_two_tip_proximity_fraction": 0.4166666666666667,
+      "bimanual_proximity_fraction": 0.25,
+      "early_hand_proximity": [
+        1.0,
+        0.0
+      ],
+      "late_hand_proximity": [
+        0.16666666666666666,
+        1.0
+      ],
+      "candidate_strata": [
+        "bimanual_handover_candidate"
+      ],
+      "tool_use_status": "Requires source activity evidence/visual annotation; proximity alone is insufficient",
+      "mass_status": "Not measured or provided by source metadata",
+      "source_only_no_physics_or_policy_claim": true,
+      "source": "hot3d",
+      "stratum": "bimanual_handover",
+      "hands": [
+        "right",
+        "left"
+      ],
+      "object_key": "hot3d_000023",
+      "task_id": "bimanual_handover_clip-000058_o023_f030-089_rv2_src224_20261101",
+      "original_task_id": "bimanual_handover_clip-000058_o023_f030-089",
+      "retarget_version": 2,
+      "source_annotations": "data/a1_sources/hot3d/clip-000058/annotations.json.gz",
+      "source_receipt": "data/a1_sources/hot3d/clip-000058/source_receipt.json",
+      "source_rank_sha256": "8089623c7826046da6f9e447f79a78bd0b94cd7b0b37f0404d71b72b51fee010",
+      "qualification_status": "NOT_QUALIFIED_SOURCE_PROXY_CANDIDATE",
+      "source_proxy_task_id": "bimanual_handover_clip-000058_o023_f030-089_rv2",
+      "source_annotations_sha256": "b5484462262fb1efa66d72f8f11a70926448fd426d1682efc4e98f948564946d"
+    }
+  ],
+  "selection": "Exactly allthree newlycached handover candidates, original sourcehash order; no policy or heldout outcomes",
+  "retarget_version": 2,
+  "success_thresholds_unchanged": true,
+  "formal": false
+}

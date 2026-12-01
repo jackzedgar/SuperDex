@@ -1,0 +1,146 @@
+{
+  "status": "POSTCLIP_REPLICATED_COMPARISON_WITH_UNSTABLE_INITIALIZER",
+  "cap_gpu_hours": 338,
+  "initial_cap_gpu_hours": 235.5,
+  "limits_hours": {
+    "implementation": 4.888888888888889,
+    "collectors": 44.7,
+    "collection": 116.75,
+    "models_initial": 30.0,
+    "evaluation": 8.0,
+    "revision1": 44.02777777777778,
+    "revision2": 43.631388888888885,
+    "revision3_specialist_short": 1.8472222222222223,
+    "revision3_specialist_pool_followup": 0.9166666666666666,
+    "revision4_formal_start_validation": 0.5,
+    "revision5_control_witness": 0.1,
+    "revision6_original_action_search": 0.3963888888888889,
+    "revision7_paired_constraint_search": 0.48333333333333334,
+    "revision8_grouped_dr_validation": 0.016666666666666666,
+    "revision9_teacher_warmstart_validation": 0.013888888888888888,
+    "revision10_matched_frozen_validation": 0.013888888888888888,
+    "revision11_teacher_coverage_validation": 0.020833333333333332,
+    "revision12_exact_feedback_validation": 0.6013888888888889,
+    "revision13_context_residual_validation": 0.2833333333333333,
+    "revision14_postclip_comparison": 0.011111111111111112,
+    "revision15_postclip_replicated_comparison": 2.988888888888889,
+    "revision16_multitask_pool_engineering": 0.058333333333333334,
+    "revision17_shared_pool_preflight": 1.0,
+    "revision18_full40_balanced_training": 7.6,
+    "revision19_reference_mixture_engineering": 0.15,
+    "revision20_reference_PPO_preflight": 0.4,
+    "revision21_reference_PPO_comparison": 7.5,
+    "revision22_concurrent40_pool_engineering": 0.1,
+    "revision23_reference_continuation": 5.25,
+    "revision24_learningrate_continuation": 4.0,
+    "revision25_lownoise_learningrate_continuation": 3.5,
+    "revision26_goal_time_native_engineering": 0.25,
+    "revision27_goal_time_matched_comparison": 8
+  },
+  "basis": {
+    "collector_smoke_global_steps": 1024,
+    "collector_smoke_update_wall_seconds": 40.4718,
+    "collector_workers": 4,
+    "collector_development_evaluation_conditions": 160,
+    "noisy_collection_steps_per_second": {
+      "single_hand_prior": 22.5645,
+      "bimanual_new_logger": 21.5173,
+      "tool_new_logger": 24.3505
+    },
+    "model_compiled_microbatch_forward_backward_seconds": {
+      "W0": 0.1155,
+      "W1_range": [
+        0.208,
+        0.28
+      ]
+    }
+  },
+  "limits": "Conservative whole-process wall time includes waits, compilation, failures, inline evaluations and warmups. Reserve>=1GPUhour for evaluation; no additional authorization inferred.",
+  "uncertainty": "12m collection estimate depends on task/failure distribution; monitor measured rate and storage. Stop at hard aggregate cap, do not reduce data target silently.",
+  "parent_allocation": "configs/a1_execution_allocation_v3_specialist_short_20261030.json",
+  "authorization": "configs/a1_execution_authorization_phase27_20261101.json",
+  "time_beijing": "2026-10-30T16:05:10.952294+08:00",
+  "reallocation": {
+    "from_phase": "collection",
+    "to_phase": "revision3_specialist_short",
+    "gpu_hours": 2,
+    "global_cap_unchanged": 330
+  },
+  "followup_registration": "reports/a1_specialist_pool_registration_20261030.json",
+  "followup_reallocation": {
+    "phase": "revision3_specialist_pool_followup",
+    "cap_gpu_hours": 1.5,
+    "per_task_seconds": 2700,
+    "shared_cap_gpu_hours": 330,
+    "reallocate_from": "collection",
+    "collection_before_hours": 148,
+    "collection_after_hours": 146.5,
+    "previous_short_phase_cap_unchanged": 2,
+    "all_warmup_eval_failure_time_included": true
+  },
+  "fourth_revision_authorization": "reports/a1_formal_start_registration_20261030.json",
+  "fifth_revision_authorization": "reports/a1_control_witness_registration_20261030.json",
+  "sixth_revision_authorization": "reports/a1_original_action_search_registration_20261030.json",
+  "seventh_revision_authorization": "reports/a1_paired_constraint_registration_20261031.json",
+  "eighth_authorization": "reports/a1_grouped_dr_registration_20261031.json",
+  "ninth_authorization": "reports/a1_teacher_warmstart_registration_20261031.json",
+  "tenth_authorization": "reports/a1_matched_frozen_registration_20261031.json",
+  "eleventh_authorization": "reports/a1_teacher_coverage_registration_20261031.json",
+  "twelfth_authorization": "reports/a1_exact_feedback_registration_20261031.json",
+  "thirteenth_authorization": "reports/a1_autonomous_continuation_20261031.json",
+  "fourteenth_authorization": "reports/a1_postclip14_registration_20261031.json",
+  "fifteenth_authorization": "reports/a1_postclip15_registration_20261031.json",
+  "autonomous_reallocations": [
+    {
+      "phase": "revision16_multitask_pool_engineering",
+      "seconds": 900,
+      "donors": {
+        "implementation": 600,
+        "revision7_paired_constraint_search": 300
+      },
+      "reason": "Bounded full40 engineering probe; no new learning,formal data orheldout metrics."
+    },
+    {
+      "phase": "revision17_shared_pool_preflight",
+      "seconds": 3600,
+      "donors": {
+        "revision16_multitask_pool_engineering": 690,
+        "revision13_context_residual_validation": 780,
+        "revision7_paired_constraint_search": 460,
+        "revision3_specialist_short": 550,
+        "revision3_specialist_pool_followup": 300,
+        "revision8_grouped_dr_validation": 480,
+        "revision9_teacher_warmstart_validation": 130,
+        "revision10_matched_frozen_validation": 130,
+        "collectors": 80
+      },
+      "reason": "One balancedfull40sharedPPO implementationpreflight plusinitial/final160conditiondevelopment; smokeweightsdiscarded."
+    },
+    {
+      "phase": "revision18_full40_balanced_training",
+      "seconds": 54000,
+      "donors": {
+        "collection": 54000
+      },
+      "reason": "Bounded600updatefull40sharedPPOstage afteractual30updateCPUaudit. Existing12Mcollectionforecast60.775GPUh/75.969with25percentcontingency remains below130.5GPUh collectionreserve. No reductionofdatatargets,modelbudget,orG1standards."
+    }
+  ],
+  "latest_adjustment": {
+    "phase": "revision27_goal_time_matched_comparison",
+    "additional_GPU_process_hours": 8,
+    "total_GPU_process_hours": 338,
+    "reason": "User2026-11-01: persist complete A1 and adjust estimated GPUH as needed; access1202a/b/c and sourceGPU0; Lambda only on specified cluster",
+    "protected_phase_hours": {
+      "previous_GPU_process_hours": 330,
+      "new_GPU_process_hours": 338,
+      "additional_GPU_process_hours": 8,
+      "phase_hours": 8,
+      "each_arm_hours": 4,
+      "collection_hours": 116.75,
+      "models_initial_hours": 30,
+      "evaluation_hours": 8,
+      "device": "RTX A6000; no H100-hour equivalence claimed"
+    }
+  },
+  "previous_authorization": "reports/a1_specialist_short_authorization_20261030.json"
+}

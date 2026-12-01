@@ -1,0 +1,87 @@
+{
+  "candidates": [
+    {
+      "task_id": "bimanual_handover_clip-000060_o023_f060-119_rv2_selfcorr_v1_20261101",
+      "parent_task_id": "bimanual_handover_clip-000060_o023_f060-119_rv2",
+      "parent_task_path": "data/a1_processed/tasks/bimanual_handover_clip-000060_o023_f060-119_rv2",
+      "parent_hashes": {
+        "reference.npz": "50fbc6c0aabbe556a6a65b81e7f02e465d215a795436aedc297d4d923d0ef028",
+        "scene.xml": "ffea39bc271a9362c4dc5f55ca4460c7aa205c26a74c7d0c698d1b2b30a63d2d",
+        "qualification.json": "2c831d0919f1b37e00a7b27a9a499016fe2c8e32313a73bb10e2d8dcec90d858",
+        "source_selection.json": "d7365b7af4f43cd0abfe2a369440bdd838fec51783aecd3b840b89b1eace806b"
+      },
+      "stratum": "bimanual_handover",
+      "previous_max_self_penetration_m": 0.014802065971927509,
+      "selection_rule": "maximum native-filtered self penetration in this stratum; geometric evidence only"
+    },
+    {
+      "task_id": "in_hand_reorientation_or_regrasp_clip-000528_o009_f090-149_rv2_selfcorr_v1_20261101",
+      "parent_task_id": "in_hand_reorientation_or_regrasp_clip-000528_o009_f090-149_rv2",
+      "parent_task_path": "data/a1_processed/tasks/in_hand_reorientation_or_regrasp_clip-000528_o009_f090-149_rv2",
+      "parent_hashes": {
+        "reference.npz": "7512b0ebcf78344fbaa9ca8e880ded807c7e16b0e3c73d865cef4f6b1d708596",
+        "scene.xml": "073c04e0f37205666ebfa3b3f045ef6920e4f25ab7edf3d8bf80004f4616ba2f",
+        "qualification.json": "16785e279a2777355042f9b851327de1c26cb76ea79461dd41a4e78a17e4a479",
+        "source_selection.json": "eeddee98b658da2df5a97a3f081c15943659d0869881d711130d36b3cde302f5"
+      },
+      "stratum": "in_hand_reorientation_or_regrasp",
+      "previous_max_self_penetration_m": 0.013343460340793874,
+      "selection_rule": "maximum native-filtered self penetration in this stratum; geometric evidence only"
+    },
+    {
+      "task_id": "light_tool_oakink_76c41391479d_rv2_selfcorr_v1_20261101",
+      "parent_task_id": "light_tool_oakink_76c41391479d_rv2",
+      "parent_task_path": "data/a1_processed/tasks/light_tool_oakink_76c41391479d_rv2",
+      "parent_hashes": {
+        "reference.npz": "476a5de5114cf4b8843400f496a74c947c8f11d250f52a7dd7e57cb2781e33d9",
+        "scene.xml": "043545f49c80e7aa5cef6b2f9708a358704caa29104bd0c127920eab5e11bc70",
+        "qualification.json": "eb73b0ed6d90ad47e154b82357ce3006fbbede84fe497fe23d5c0da0cd7d71c0",
+        "source_selection.json": "465cbf0f68be5f91572385acbaca4db1d3bc41dda264215570beff00579b2a26"
+      },
+      "stratum": "light_object_tool_use_below100g",
+      "previous_max_self_penetration_m": 0.012515055230117979,
+      "selection_rule": "maximum native-filtered self penetration in this stratum; geometric evidence only"
+    },
+    {
+      "task_id": "stable_grasp_transport_clip-000799_o009_f000-149_rv2_selfcorr_v1_20261101",
+      "parent_task_id": "stable_grasp_transport_clip-000799_o009_f000-149_rv2",
+      "parent_task_path": "data/a1_processed/tasks/stable_grasp_transport_clip-000799_o009_f000-149_rv2",
+      "parent_hashes": {
+        "reference.npz": "a9aa85953cd13853aef0ff8a06decd4a3ddb98636f4dd39efe78863252e8a8b4",
+        "scene.xml": "0920f73f19956863d6cbb8cea182e6960b54b283d31fd71ded1236909af67908",
+        "qualification.json": "7dffc82cdab60e72226e13b852bd75e84c8693c3eea1afed43145e3a140b8549",
+        "source_selection.json": "c66a606bd7d28a3c1afec2d92686201d939595c08db2781e3c969dfe74b4a5e2"
+      },
+      "stratum": "stable_grasp_transport",
+      "previous_max_self_penetration_m": 0.011711372547507712,
+      "selection_rule": "maximum native-filtered self penetration in this stratum; geometric evidence only"
+    }
+  ],
+  "scope": "Private engineering correction, all frames of the worst self-overlap source per stratum; original benchmark untouched",
+  "selection_audit_sha256": "503e0d7ce582e6bbf3959bc6034262c486f35b8f306634a5d4dda161b7de660d",
+  "frozen_protocol": {
+    "variables": "finger joints only; source wrists and object fixed",
+    "penalties": [
+      5,
+      10,
+      20,
+      40
+    ],
+    "deadzone_m": 0.0005,
+    "continuation_stop_max_penetration_m": 0.002,
+    "max_nfev_first_frame_per_stage": 100,
+    "max_nfev_later_frame_per_stage": 30,
+    "previous_frame_step_limit_rad": 0.4,
+    "original_gate_thresholds_preserved": true,
+    "new_separate_self_gates": {
+      "initial_m": 0.003,
+      "maximum_m": 0.005
+    },
+    "CPU_worker_limit_s": 540,
+    "supervisor_limit_s": 600,
+    "source_support_qualification": "still required",
+    "policy_or_dynamic_evaluation": false,
+    "simulation_collision_masks_unchanged": true
+  },
+  "formal_qualified": false
+}

@@ -1,0 +1,88 @@
+{
+  "run": "phase28_collection_masked_pilot_20261101_001",
+  "mode": "masked",
+  "phase": "revision28_collection_time_interface_pilot",
+  "runtime_directory": "collection_v4_r2_runtime_20261101",
+  "hostname": "mathhpavw1202b.math.umd.edu",
+  "account": "sun1245",
+  "formal": false,
+  "quality": "hardware_smoke_only",
+  "worlds": 8,
+  "controls_per_task": 256,
+  "requested_window_horizons": [
+    8,
+    32
+  ],
+  "checkpoint": "runs/a1_full_20261028/phase27_goal_time_masked_20261101_001/checkpoint_initial.pt",
+  "checkpoint_sha256": "f783df9af589528c5eb8fe7db502f0c1b759ca1885d408a8771c1128baccbe6d",
+  "parent_checkpoint": "runs/a1_full_20261028/phase27_goal_time_masked_20261101_001/checkpoint_initial.pt",
+  "parent_sha256": "f783df9af589528c5eb8fe7db502f0c1b759ca1885d408a8771c1128baccbe6d",
+  "training_parent_checkpoint": "runs/a1_full_20261028/reference_PPO_phase0_velocity_20261031_001/checkpoint_final.pt",
+  "training_parent_sha256": "f7b9745546be0a5cfc642adf9acd04468a56ef973c98e5ad8c538dc3af60f454",
+  "manifest": "configs/a1_probe40_v1.json",
+  "manifest_sha256": "1d6cb26437721c9e89ec9add956e278bef495c5a2d4f8ba7647eb8ad7adde982",
+  "portable_manifest": "runs/a1_full_20261028/portable_models_20261030_001/manifest.json",
+  "portable_manifest_sha256": "088f4f07ca72d57d78081767a6f68b262fbe60f2cbf8b8cf4dac78c286a8c902",
+  "internal_limit_seconds": 275,
+  "supervisor_limit_seconds": 300,
+  "tasks": [
+    {
+      "task_id": "bimanual_handover_clip-001242_o008_f000-149_rv2",
+      "task_path": "data/a1_processed/tasks/bimanual_handover_clip-001242_o008_f000-149_rv2",
+      "stratum": "bimanual_handover",
+      "seed": 283400
+    },
+    {
+      "task_id": "in_hand_reorientation_or_regrasp_clip-000151_o016_f000-149_rv2",
+      "task_path": "data/a1_processed/tasks/in_hand_reorientation_or_regrasp_clip-000151_o016_f000-149_rv2",
+      "stratum": "in_hand_reorientation_or_regrasp",
+      "seed": 284409
+    },
+    {
+      "task_id": "light_tool_oakink_9ed7b77cbb55_rv2",
+      "task_path": "data/a1_processed/tasks/light_tool_oakink_9ed7b77cbb55_rv2",
+      "stratum": "light_object_tool_use_below100g",
+      "seed": 285418
+    },
+    {
+      "task_id": "stable_grasp_transport_clip-000008_o031_f000-059_rv2",
+      "task_path": "data/a1_processed/tasks/stable_grasp_transport_clip-000008_o031_f000-059_rv2",
+      "stratum": "stable_grasp_transport",
+      "seed": 286427
+    }
+  ],
+  "source_hashes": {
+    "phase28_scripts_20261101/phase28_protocol.py": "69a3bfe7c20fd2e5e8e4d9ac89931c65ea790e9a7101de05132806dea4c4aeda",
+    "phase28_scripts_20261101/run_phase28_collection_pilot.py": "41f6c311ee5ae587623403580a74f0e25cd6ef84a64de31a3efec60a737cc6cd",
+    "phase28_scripts_20261101/audit_phase28_collection_pilot.py": "54fac04f9cdda0da0f8cb4d5e9b4d3f1504e6bc192e6c7638e1f97405694dfe0",
+    "phase28_scripts_20261101/a1_remote_gpu_entry.py": "f1cb4111c1d2da7f4d52f1148bb59ca1ad1936207ffc061332a12d144c99b5d4",
+    "phase28_scripts_20261101/verify_phase28_CPU.py": "159862b8cee17aa4fe13c41a8b9aebe44efee9304355837abc7884f66dbeebc3",
+    "phase28_scripts_20261101/a1_budget.py": "6658133baefb2629bfd6df7fb9d2c6fca5b98c90a305f8255ff4147edc40962b",
+    "phase28_scripts_20261101/a1_remote_budget.py": "cc077dcd819adb4041986cda05ea05bf8a59212745dda9697dde6dfdb890a5ac",
+    "phase28_scripts_20261101/a1_remote_supervisor.py": "84e3dcbeb61399b8450c3fa95a9c471f7b6dc11afb8fa119eb247ff25d81a862",
+    "phase28_scripts_20261101/a1_shared_gpu_guard.py": "130b574644a6317a8feb5ed21a90fd28b927ffa3e280e6efde094ffb36168063",
+    "collection_v4_r2_runtime_20261101/a1_task_runtime.py": "eb254f6358b1c8c2ee52537464d552da2ac172611f810c90527e87a55a97a373",
+    "collection_v4_r2_runtime_20261101/world_model_mini.py": "34acb9252f4bec501aa604064c4920a36b1b225a2e1841a70c31c7c22ee344cb",
+    "collection_v4_r2_runtime_20261101/a1_state.py": "07831d5cf51104521c8ef7305bd678797550802411eb53fcf52ead0e30a962df",
+    "collection_v4_r2_runtime_20261101/a1_geometry.py": "0141d1c7a2c961d02367b96db145db0f725408ec21e08e9ac27d1b7594f1a3c4",
+    "collection_v4_r2_runtime_20261101/a1_contacts.py": "b13831e69dbd0ced98ed35db381471863f0623df2261b4e4eb145f7da372d732",
+    "collection_v4_r2_runtime_20261101/a1_data_sources.py": "0f1e6689ae9dc4129c4758af3fb2dbc632f5b9d60d542f3a138047a8bf6598a6",
+    "collection_v4_r2_runtime_20261101/runtime_config.py": "0bb51693b569ff8266b91801a4fcaf6a0d99d5ce0db16ff9f8034418e731283c",
+    "collection_v4_r2_runtime_20261101/a1_policy_legacy.py": "449bc8c2db39ed9cfc4744d6161660e107918e1db8a2d398392af03efed8ebbf",
+    "collection_v4_r2_runtime_20261101/a1_world_model.py": "590f2c9d5487da8ab445c30ade206c417f2c73014150c824a0af5ad86b3f693d",
+    "collection_v4_r2_runtime_20261101/a1_policy.py": "213f8666fd5a13f1d13e1c4016d330f60709df054322f9fc6ee73e662fb8cc58",
+    "collection_v4_r2_runtime_20261101/a1_portable_model.py": "e03d8da3b97e4594993d4736c5c7f8f81a978caf51e47aa503aaa05ba4b16d20",
+    "collection_v4_r2_runtime_20261101/a1_env.py": "ecd3a15edb833df5cfc5eec90341cec3f9b77193390069b7a313a12470b8035d",
+    "collection_v4_r2_runtime_20261101/a1_episode_data.py": "d734fc1f89e84d095117f3a7f81d6f5756c024e7327c079d8983cf8e5094922f",
+    "collection_v4_r2_runtime_20261101/a1_episode_contract.py": "8435c84dc42ff4321937f4fca7e28ce664d9fbac2d70973dc73e707b71429a27",
+    "collection_v4_r2_runtime_20261101/a1_collection_pool_records.py": "06521df6b2adcf22ab4c7106aa6562c556ab27d7a5563882a1aec24ce6bef0b2",
+    "collection_v4_r2_runtime_20261101/a1_collection_original_pool_v4.py": "0748fe93acdd17800b869768a12bdd92715fb8c82646522e4a37c0f40140dc55",
+    "collection_v4_r2_runtime_20261101/a1_collection_v4_contract.py": "7275000d3b364440cfb8e67230bd8f03c7205b546afa8062443aca778f8f6ee0",
+    "collection_v4_r2_runtime_20261101/a1_collection_v4.py": "09a3ef01e83b4351846308f32e10e9741b58c5528a2a4b656f79b19f4be757b1",
+    "collection_v4_r2_runtime_20261101/a1_collection_v4_writer.py": "7240f951cbb33678f77003acd6b32502c3365bd4ffe1381447b18273cba89446",
+    "collection_v4_r2_runtime_20261101/test_a1_collection_v4_contract.py": "697081bc3b9cb6578772a39623b141ecded08d8236ee70a994c0b10bb4611de6",
+    "collection_v4_r2_runtime_20261101/verify_collection_v4_CPU.py": "17a1c7eb218b9094e4d5120f61cadeb23fe1f270091aff4b622b872be620715e"
+  },
+  "GPU_started": false,
+  "scientific_scope": "Unqualified engineering initial checkpoint; no physical feasibility qualification, quality passport or formal data admission"
+}

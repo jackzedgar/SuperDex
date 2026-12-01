@@ -1,0 +1,6 @@
+{
+  "new_gpu_seconds_cap": 1216800,
+  "phase27_seconds": 28800,
+  "user_instruction": "User2026-11-01: persist complete A1 and adjust estimated GPUH as needed; access1202a/b/c and sourceGPU0; Lambda only on specified cluster",
+  "scientific_thresholds_unchanged": true
+}
