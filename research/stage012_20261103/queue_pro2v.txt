@@ -1,0 +1,8 @@
+0|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_cn25_pro_s21 |fastwide_obj3_v5wm20_at_ps3_ema998_cn40_pro_s21|--seed 21 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --collect-noise 0.4
+1|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_in03_pro_s21 |fastwide_obj3_v5wm20_at_ps3_ema998_in06_pro_s21|--seed 21 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --imagine-noise 0.06
+2|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_cn25_pro_s22 |fastwide_obj3_v5wm20_at_ps3_ema998_cn40_pro_s22|--seed 22 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --collect-noise 0.4
+3|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_in03_pro_s22 |fastwide_obj3_v5wm20_at_ps3_ema998_in06_pro_s22|--seed 22 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --imagine-noise 0.06
+4|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_cn25_pro_s23 |fastwide_obj3_v5wm20_at_ps3_ema998_cn40_pro_s23|--seed 23 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --collect-noise 0.4
+5|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_in03_pro_s23 |fastwide_obj3_v5wm20_at_ps3_ema998_in06_pro_s23|--seed 23 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --imagine-noise 0.06
+6|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_cn25_pro_s24 |fastwide_obj3_v5wm20_at_ps3_ema998_cn40_pro_s24|--seed 24 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --collect-noise 0.4
+7|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_in03_pro_s24 |fastwide_obj3_v5wm20_at_ps3_ema998_in06_pro_s24|--seed 24 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --imagine-noise 0.06

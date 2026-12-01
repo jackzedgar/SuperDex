@@ -1,0 +1,8 @@
+0|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s9|--seed 9 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+1|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s10|--seed 10 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+2|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s11|--seed 11 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+3|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s12|--seed 12 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+4|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmg_pro_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s13|--seed 13 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+5|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmg_pro_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s14|--seed 14 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+6|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmg_pro_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s15|--seed 15 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber
+7|python -u .*s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_wmg_pro_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_wmh_pro_s16|--seed 16 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber

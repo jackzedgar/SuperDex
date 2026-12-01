@@ -1,0 +1,2 @@
+3|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps2_ema998_pro_s4 |fastwide_obj3_v5wm20_at_ps3_ema998_lr6_pro_s1|--seed 1 --policy-steps 3 --policy-ema 0.998 --policy-lr 6e-4
+4|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_pro_s4 |fastwide_obj3_v5wm20_at_ps3_ema998_lr6_pro_s2|--seed 2 --policy-steps 3 --policy-ema 0.998 --policy-lr 6e-4

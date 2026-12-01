@@ -1,0 +1,40 @@
+{
+ "name": "Probe-12",
+ "created": "2026-11-03",
+ "definition": "Plan: Probe-40 single-hand strata (stable grasp-transport, in-hand reorientation/regrasp, light-object tool use), 4 trajectories each; subset of Probe-40.",
+ "selection_rule": "Physical-feasibility ranking from stage 0 (runs/stage012_20261103/s0_anchors/anchors_summary.json): within each stratum, sort by anchored-bin fraction (descending), then median open-loop u_base replay survival steps (descending); take the first 4. Fixed before any stage 1 data or model exists.",
+ "strata": {
+  "in_hand_reorientation_or_regrasp": [
+   "in_hand_reorientation_or_regrasp_clip-000077_o016_f060-119_rv2",
+   "in_hand_reorientation_or_regrasp_clip-001048_o016_f090-149_rv2",
+   "in_hand_reorientation_or_regrasp_clip-000528_o009_f090-149_rv2",
+   "in_hand_reorientation_or_regrasp_clip-000333_o011_f000-149_rv2"
+  ],
+  "stable_grasp_transport": [
+   "stable_grasp_transport_clip-000008_o031_f000-059_rv2",
+   "stable_grasp_transport_clip-000412_o023_f030-089_rv2",
+   "stable_grasp_transport_clip-000215_o022_f090-149_rv2",
+   "stable_grasp_transport_clip-000217_o022_f030-089_rv2"
+  ],
+  "light_object_tool_use_below100g": [
+   "light_tool_oakink_00c19910c507_rv2",
+   "light_tool_oakink_8457b0cc2a88_rv2",
+   "light_tool_oakink_abf0c5404698_rv2",
+   "light_tool_oakink_fef7b4a2b2cb_rv2"
+  ]
+ },
+ "tasks": [
+  "in_hand_reorientation_or_regrasp_clip-000077_o016_f060-119_rv2",
+  "in_hand_reorientation_or_regrasp_clip-001048_o016_f090-149_rv2",
+  "in_hand_reorientation_or_regrasp_clip-000528_o009_f090-149_rv2",
+  "in_hand_reorientation_or_regrasp_clip-000333_o011_f000-149_rv2",
+  "stable_grasp_transport_clip-000008_o031_f000-059_rv2",
+  "stable_grasp_transport_clip-000412_o023_f030-089_rv2",
+  "stable_grasp_transport_clip-000215_o022_f090-149_rv2",
+  "stable_grasp_transport_clip-000217_o022_f030-089_rv2",
+  "light_tool_oakink_00c19910c507_rv2",
+  "light_tool_oakink_8457b0cc2a88_rv2",
+  "light_tool_oakink_abf0c5404698_rv2",
+  "light_tool_oakink_fef7b4a2b2cb_rv2"
+ ]
+}
