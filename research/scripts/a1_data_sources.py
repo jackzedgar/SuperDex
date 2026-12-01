@@ -2,6 +2,7 @@
 import argparse,hashlib,json,time,urllib.request,urllib.error,tarfile,io,pickle,collections
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+HF=__import__('os').environ.get('HF_ENDPOINT','https://huggingface.co')  # e.g. https://hf-mirror.com; files are still checked against the pinned LFS sha256
 RUN=ROOT/'runs/a1_full_20261028'
 SOURCES={'oakink2':('kelvin34501/OakInk-v2','21705616140d726607027e70d58b7837f442ffd8'),'hot3d':('bop-benchmark/hot3d','30fe9674782f32e1e5edba98476b6ff4300132c5')}
 def write(path,value):
@@ -11,7 +12,7 @@ def get_json(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'SuperDex-A1-research/1.0'}),timeout=90) as f:
         return json.load(f),f.headers.get('Link','')
 def tree(source,folder=''):
-    repo,rev=SOURCES[source];url=f'https://huggingface.co/api/datasets/{repo}/tree/{rev}'
+    repo,rev=SOURCES[source];url=f'{HF}/api/datasets/{repo}/tree/{rev}'
     if folder:url+='/'+folder
     url+='?limit=1000';rows=[]
     while url:
@@ -30,7 +31,7 @@ def fetch(source,entry):
     repo,rev=SOURCES[source];rel=Path(entry['path'])
     assert not rel.is_absolute() and '..' not in rel.parts
     dest=ROOT/'data/raw'/source/rel;dest.parent.mkdir(parents=True,exist_ok=True)
-    url=f'https://huggingface.co/datasets/{repo}/resolve/{rev}/{entry["path"]}'
+    url=f'{HF}/datasets/{repo}/resolve/{rev}/{entry["path"]}'
     start=time.monotonic();partial=dest.with_name(dest.name+'.partial')
     if not dest.exists():
         for attempt in range(4):

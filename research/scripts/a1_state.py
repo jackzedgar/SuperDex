@@ -106,3 +106,50 @@ def empty_state(batch,device='cpu',dtype=torch.float32):
     s=torch.zeros(batch,STATE,device=device,dtype=dtype)
     s[:,43]=1;s[:,H+43]=1;s[:,277]=1
     return s
+
+# ---- W2 (plan fallback B, Stage 4 G1 round 3): structured object head. -------------------------------------------
+# The 12 object outputs become: contact acceleration a_c = F/m (3, yaw frame), contact angular acceleration
+# alpha_c = I^-1 tau (3, yaw frame), position residual (3, yaw frame), rotation residual (3, body frame). Velocities
+# follow by Newton-Euler about the COM with the episode's mass / COM offset / principal inertia from the context and
+# gravity; the pose by integrating those velocities over the 20 ms control step (W2_THETA weighs the start velocity:
+# .45 = constant acceleration over MuJoCo's 10 semi-implicit substeps), plus the learned residual, because the
+# measured floor of pure velocity integration on PPO-Sim data is not zero (s4_g1_kin.py). Without contact the
+# object only falls; hands are exactly W0.
+DT=.02;GRAVITY=(0.,0.,-9.81);W2_THETA=.45;W2_MODE='origin'
+def object_frames(q,ctx):
+    """World-from-principal rotation and the COM offset (world) of object orientation q."""
+    rb=qmatrix(q);return rb@qmatrix(qexp(ctx[...,145:148])),world_vec(ctx[...,139:142],rb)
+def object_gyro(q,w,ctx):
+    """I^-1 (w x I w) in world coordinates (Euler's equations in the principal frame)."""
+    rp,_=object_frames(q,ctx);i=ctx[...,142:145].clamp_min(1e-12);x=(rp.transpose(-1,-2)@w[...,None]).squeeze(-1)
+    g=torch.stack([(i[...,2]-i[...,1])/i[...,0]*x[...,1]*x[...,2],(i[...,0]-i[...,2])/i[...,1]*x[...,2]*x[...,0],(i[...,1]-i[...,0])/i[...,2]*x[...,0]*x[...,1]],-1)
+    return world_vec(g,rp)
+def w2_pose(o,v2,w2,ctx):
+    """Integrated (residual-free) orientation and origin position after one control step to velocities (v2 origin, w2)."""
+    p,q,v,w=o[...,:3],o[...,3:7],o[...,7:10],o[...,10:13]
+    q2=qnormalize(qmul(qexp(DT*(W2_THETA*w+(1-W2_THETA)*w2)),q))
+    if W2_MODE=='origin':return p+DT*(W2_THETA*v+(1-W2_THETA)*v2),q2
+    _,arm=object_frames(q,ctx);_,arm2=object_frames(q2,ctx)
+    c=p+arm+DT*(W2_THETA*(v+torch.linalg.cross(w,arm))+(1-W2_THETA)*(v2+torch.linalg.cross(w2,arm2)))
+    return c-arm2,q2
+def w2_object(o,d,frame,ctx):
+    """Next object state (13) from the 12 W2 outputs d."""
+    p,q,v,w=o[...,:3],o[...,3:7],o[...,7:10],o[...,10:13];g=torch.tensor(GRAVITY,dtype=o.dtype,device=o.device)
+    _,arm=object_frames(q,ctx)
+    w2=w+DT*(world_vec(d[...,3:6],frame)-object_gyro(q,w,ctx))
+    vc2=v+torch.linalg.cross(w,arm)+DT*(world_vec(d[...,:3],frame)+g)
+    # The origin velocity at the new pose needs the new orientation: integrate it first (it uses w2 only).
+    q2=qnormalize(qmul(qexp(DT*(W2_THETA*w+(1-W2_THETA)*w2)),q));q2=qnormalize(qmul(q2,qexp(d[...,9:12])))
+    _,arm2=object_frames(q2,ctx);v2=vc2-torch.linalg.cross(w2,arm2)
+    p2,_=w2_pose(o,v2,w2,ctx)
+    return torch.cat([p2+world_vec(d[...,6:9],frame),q2,v2,w2],-1)
+def w2_delta_between(s,target,mask,ctx):
+    """Exact inverse of w2_object: the 12 W2 object outputs that map s to target (normalization and checks)."""
+    frame,_=yaw_frame(s,mask);o,t=s[...,274:],target[...,274:];g=torch.tensor(GRAVITY,dtype=s.dtype,device=s.device)
+    q,v,w=o[...,3:7],o[...,7:10],o[...,10:13];q2,v2,w2=t[...,3:7],t[...,7:10],t[...,10:13]
+    _,arm=object_frames(q,ctx);_,arm2=object_frames(q2,ctx)
+    accel=(v2+torch.linalg.cross(w2,arm2)-v-torch.linalg.cross(w,arm))/DT-g
+    alpha=(w2-w)/DT+object_gyro(q,w,ctx)
+    qi=qnormalize(qmul(qexp(DT*(W2_THETA*w+(1-W2_THETA)*w2)),q))
+    pi,_=w2_pose(o,v2,w2,ctx)
+    return torch.cat([local_vec(accel,frame),local_vec(alpha,frame),local_vec(t[...,:3]-pi,frame),qlog(qmul(qconj(qi),q2))],-1)

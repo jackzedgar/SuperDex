@@ -1,0 +1,6 @@
+0|__none_r[0]__|fastwide_obj3_v5wm20_at_ps3_ema998_pro_s10|--seed 10 --policy-steps 3 --policy-ema 0.998 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema998_pro_s10/checkpoint_final.pt
+1|__none_r[1]__|fastwide_obj3_v5wm20_at_ps3_ema998_pro_s11|--seed 11 --policy-steps 3 --policy-ema 0.998 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema998_pro_s11/checkpoint_final.pt
+3|__none_r[3]__|fastwide_obj3_v5wm20_at_ps3_ema998_pro_s12|--seed 12 --policy-steps 3 --policy-ema 0.998 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema998_pro_s12/checkpoint_final.pt
+2|__none_r[2]__|fastwide_obj3_v5wm20_at_ps3_ema998_lr6_pro_s3|--seed 3 --policy-steps 3 --policy-ema 0.998 --policy-lr 6e-4 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema998_lr6_pro_s3/checkpoint_final.pt
+4|__none_r[4]__|fastwide_obj3_v5wm20_at_ps3_ema999_pro_s3|--seed 3 --policy-steps 3 --policy-ema 0.999 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema999_pro_s3/checkpoint_final.pt
+5|__none_r[5]__|fastwide_obj3_v5wm20_at_ps3_ema999_pro_s4|--seed 4 --policy-steps 3 --policy-ema 0.999 --resume runs/stage012_20261103/s2/fastwide_obj3_v5wm20_at_ps3_ema999_pro_s4/checkpoint_final.pt

@@ -1,0 +1,2 @@
+2|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps2_pro_s4 |fastwide_obj3_v5wm20_at_ps4_pro_s3|--seed 3 --policy-steps 4
+3|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps2_pro_s5 |fastwide_obj3_v5wm20_at_ps3_pro_s6|--seed 6 --policy-steps 3

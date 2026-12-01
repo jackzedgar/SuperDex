@@ -1,0 +1,6 @@
+4|s2_superdex.py --run fastwide_obj3_v5wm20_at_pro_s6 |fastwide_obj3_v5wm20_at_ps3_pro_s3|--seed 3 --policy-steps 3
+7|s2_superdex.py --run fastwide_obj3_v5wm20_at_ema998_pro_s1 |fastwide_obj3_v5wm20_at_ps2_pro_s6|--seed 6 --policy-steps 2
+5|s2_superdex.py --run fastwide_obj3_v5wm20_at_sim25_pro_s1 |fastwide_obj3_v5wm20_at_ps2_pro_s7|--seed 7 --policy-steps 2
+6|s2_superdex.py --run fastwide_obj3_v5wm20_at_sim25_pro_s2 |fastwide_obj3_v5wm20_at_i4096_pro_s2|--seed 2 --imagine 4096
+0|s2_superdex.py --run fastwide_obj3_v5wm20_at_sim25_pro_s3 |fastwide_obj3_v5wm20_at_ps2_pro_s8|--seed 8 --policy-steps 2
+1|s2_superdex.py --run fastwide_obj3_v5wm20_at_ema998_pro_s3 |fastwide_obj3_v5wm20_at_ps3_pro_s4|--seed 4 --policy-steps 3

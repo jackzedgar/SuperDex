@@ -1,0 +1,3 @@
+5|run ppo_pro_s1 |fastwide_obj3_v5wm20_at_pro_s3|--seed 3
+6|run ppo_pro_s2 |fastwide_obj3_v5wm20_at_pro_s4|--seed 4
+7|run ppo_pro_s3 |fastwide_obj3_v5wm20_at_pro_s5|--seed 5

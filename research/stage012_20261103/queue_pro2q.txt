@@ -1,0 +1,8 @@
+6|s2_ppo.py --run ppo_pro_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s13|--seed 13 --policy-steps 3 --policy-ema 0.998
+7|s2_ppo.py --run ppo_pro_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s14|--seed 14 --policy-steps 3 --policy-ema 0.998
+1|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_pro_s11 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s15|--seed 15 --policy-steps 3 --policy-ema 0.998
+3|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_pro_s12 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s16|--seed 16 --policy-steps 3 --policy-ema 0.998
+0|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_pro_s10 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s17|--seed 17 --policy-steps 3 --policy-ema 0.998
+2|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_lr6_pro_s3 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s18|--seed 18 --policy-steps 3 --policy-ema 0.998
+4|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema999_pro_s3 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s19|--seed 19 --policy-steps 3 --policy-ema 0.998
+5|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema999_pro_s4 |fastwide_obj3_v5wm20_at_ps3_ema998_pro_s20|--seed 20 --policy-steps 3 --policy-ema 0.998

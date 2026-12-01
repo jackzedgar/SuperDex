@@ -23,18 +23,22 @@ def common_features(s,u,mask,context):
     return torch.cat(parts,-1)
 
 class A1WorldModel(nn.Module):
-    def __init__(self,kind,geometry=None,seed=23):
+    def __init__(self,kind,geometry=None,seed=23,width=2048,depth=3):
         super().__init__()
-        assert kind in ('W0','W1')
+        self.width=width;self.depth=depth
+        assert kind in ('W0','W1','W2')
         if kind=='W1' and geometry is None:raise ValueError('W1 requires actual shared task geometry')
         self.kind=kind;self.geometry=geometry
         size=COMMON_INPUT+(SDF_INPUT if kind=='W1' else 0)
-        self.net=nn.Sequential(nn.Linear(size,2048),nn.SiLU(),nn.Linear(2048,2048),nn.SiLU(),nn.Linear(2048,2048),nn.SiLU(),nn.Linear(2048,state.DELTA))
+        hidden=[nn.Linear(size,width),nn.SiLU()]
+        for _ in range(depth-1):hidden+=[nn.Linear(width,width),nn.SiLU()]
+        self.net=nn.Sequential(*hidden,nn.Linear(width,state.DELTA))
         self.register_buffer('input_mean',torch.zeros(COMMON_INPUT))
         self.register_buffer('input_std',torch.ones(COMMON_INPUT))
         self.register_buffer('delta_std',torch.ones(state.DELTA))
         self.register_buffer('loss_std',torch.ones(state.DYNAMICS))
         self.register_buffer('geometry_scale',torch.tensor([.03,1,1,1]*42))
+        if kind=='W2':self.register_buffer('delta_mean',torch.zeros(state.DELTA))  # W2 only: W0/W1 state dicts unchanged
         self.reset_matched(seed)
     def reset_matched(self,seed):
         # Exactly the same initial common function: W1's extra columns start at
@@ -53,8 +57,13 @@ class A1WorldModel(nn.Module):
         if self.kind=='W1':
             x=torch.cat([x,self.geometry.features(s,mask,object_id)/self.geometry_scale],-1)
         delta=self.net(x)*self.delta_std
+        if self.kind=='W2':delta=delta+self.delta_mean
         delay,tau,offset=control_context(context)
-        return state.compose(s,delta,u,mask,delay,tau,offset)
+        out=state.compose(s,delta,u,mask,delay,tau,offset)
+        if self.kind=='W2':
+            frame,_=state.yaw_frame(s,mask)
+            out=torch.cat([out[...,:274],state.w2_object(s[...,274:],delta[...,104:],frame,context)],-1)
+        return out
     def rollout(self,start,commands,mask,context,object_id):
         outputs=[];s=start
         for h in range(commands.shape[1]):
@@ -67,7 +76,7 @@ class A1WorldModel(nn.Module):
         # Sum over rollout time, normalized by present weighted components.
         return ((error.square()*weight).sum(-1)/weight.sum(-1)).sum(-1).mean()
     def config(self):
-        return dict(kind=self.kind,hidden=[2048]*3,activation='SiLU',common_input=COMMON_INPUT,sdf_input=SDF_INPUT if self.kind=='W1' else 0,state=state.STATE,delta=state.DELTA,parameters=sum(p.numel() for p in self.net.parameters()),control='complete limited target before causal delay',initial_extra_columns='zero; identical common initial function',loss='8-step autoregression, normalized physical state, object weight4, absent-hand mask')
+        return dict(kind=self.kind,hidden=[self.width]*self.depth,activation='SiLU',common_input=COMMON_INPUT,sdf_input=SDF_INPUT if self.kind=='W1' else 0,state=state.STATE,delta=state.DELTA,parameters=sum(p.numel() for p in self.net.parameters()),control='complete limited target before causal delay',initial_extra_columns='zero; identical common initial function',loss='8-step autoregression, normalized physical state, object weight4, absent-hand mask',**(dict(object_head=f'W2: contact acceleration F/m and I^-1 tau, Newton-Euler about the COM with context mass/inertia and gravity, {state.W2_MODE} integration theta {state.W2_THETA}, learned pose residual; outputs = net*delta_std+delta_mean') if self.kind=='W2' else {}))
 
 class StreamingMoments:
     """Float64 Welford sufficient statistics; fit only training episodes."""

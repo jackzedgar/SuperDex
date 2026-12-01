@@ -1,0 +1,8 @@
+0|__none_r[0]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s5|--seed 5 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+1|__none_r[1]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s6|--seed 6 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+2|__none_r[2]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s7|--seed 7 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+3|__none_r[3]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s8|--seed 8 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+4|__none_r[4]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s9|--seed 9 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+5|__none_r[5]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s10|--seed 10 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+6|__none_r[6]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s11|--seed 11 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30
+7|__none_r[7]__|fastwide_obj3_v5wm20_at_ps3_ema998_wmh_wm30_pro_s12|--seed 12 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-loss huber --wm-micro 30 --wm-steps 30

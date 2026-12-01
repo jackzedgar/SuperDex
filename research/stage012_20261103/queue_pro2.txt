@@ -1,0 +1,4 @@
+4|run ppo_pro_s4 |fastwide_obj3_v5wm20_at_pro_s6|--seed 6
+5|run ppo_pro_s5 |fastwide_obj3_v5wm20_at_sim25_pro_s1|--seed 1 --sim-steps 2.5
+7|seed 89 --updates|fastwide_obj3_v5wm20_at_ema998_pro_s1|--seed 1 --policy-ema 0.998
+6|s1_W0_s23 .*s1_W0_s47|fastwide_obj3_v5wm20_at_sim25_pro_s2|--seed 2 --sim-steps 2.5

@@ -1,0 +1,42 @@
+# stage 2 remaining runs (s2_queue.sh), after the takeover sign fix (2026-11-03 EST). Calibration flags match
+# s2_launch.sh except 60 iterations, no evaluation.
+# The chi=3 seed-1 runs before the fix are kept as superseded_*.
+# wm10 (added 2026-11-04 01:00 EST): SuperDex with 10 separate world-model Adam steps per iteration (one per batch) instead
+# of one step on the 10 accumulated batches; the plan marks its batch reading as to be checked against code, and the public
+# SuperMimic ports all step per batch. Same per-iteration compute; calibrated solo as calib_wm10 (no smoke_ prefix: a
+# failed smoke_* job disables the alpha lines).
+# wm10 ablations and alpha retry (added 2026-11-04 09:40 EST, after wm10 s1/s2 reached ~10 % without collapsing):
+# no-shaping and chi=inf seed 1 first, then the K = 1 seeds already listed, then their seeds 2-3 and alpha x3.
+# 15:35 EST: alpha_wm10 s1 moved up behind them (another user's non-MPS job halves the A100 throughput, so the
+# queue now runs about twice as long; the most informative runs go first).
+# 2026-11-05 00:45 EST: chiinf_wm10 s1 finished at 15.4 % and still rising (wm10 SuperDex 9.3 %, all alpha runs 0 %).
+# Its seeds 2-3 go next (noshape_W1_s3 was already taken by the queue), then the same configuration with a 3x
+# learning-rate schedule (4500 iterations; the report groups it as chi_inf_wm10_long), then the remaining ablation seeds.
+# alpha_wm10 s2-s3 are off: four alpha runs at 0 %, and the takeover share stays ~18 %.
+solo smoke_alpha --seed 98 --wm W1 --alpha-mix --alpha-every 2 --worlds-per-task 341 --imagine 2048 --buffer 300 --njmax 256 --warmup 40 --wm-micro 10 --wm-batch 1024 --iterations 6 --eval-every 0
+solo calib_alpha --seed 99 --wm W1 --alpha-mix --worlds-per-task 341 --imagine 2048 --buffer 300 --njmax 256 --warmup 40 --wm-micro 10 --wm-batch 1024 --iterations 60 --eval-every 0
+pair superdex_W1_s1 --seed 1 --wm W1
+pair alpha_W1_s1 --seed 1 --wm W1 --alpha-mix
+pair noshape_W1_s1 --seed 1 --wm W1 --no-shaping
+pair superdex_W1_s2 --seed 2 --wm W1
+pair alpha_W1_s2 --seed 2 --wm W1 --alpha-mix
+pair superdex_W1_s3 --seed 3 --wm W1
+solo calib_wm10 --seed 99 --wm W1 --wm-steps 10 --worlds-per-task 341 --imagine 2048 --buffer 300 --njmax 256 --warmup 40 --wm-micro 10 --wm-batch 1024 --iterations 60 --eval-every 0
+pair wm10_W1_s1 --seed 1 --wm W1 --wm-steps 10
+pair wm10_W1_s2 --seed 2 --wm W1 --wm-steps 10
+pair wm10_W1_s3 --seed 3 --wm W1 --wm-steps 10
+pair alpha_W1_s3 --seed 3 --wm W1 --alpha-mix
+pair noshape_W1_s2 --seed 2 --wm W1 --no-shaping
+pair noshape_wm10_W1_s1 --seed 1 --wm W1 --wm-steps 10 --no-shaping
+pair chiinf_wm10_W1_s1 --seed 1 --wm W1 --wm-steps 10 --chi inf
+pair alpha_wm10_W1_s1 --seed 1 --wm W1 --wm-steps 10 --alpha-mix
+pair chiinf_W1_s2 --seed 2 --wm W1 --chi inf
+pair noshape_W1_s3 --seed 3 --wm W1 --no-shaping
+pair chiinf_wm10_W1_s2 --seed 2 --wm W1 --wm-steps 10 --chi inf
+pair chiinf_wm10_W1_s3 --seed 3 --wm W1 --wm-steps 10 --chi inf
+pair chiinf_wm10_long_W1_s1 --seed 1 --wm W1 --wm-steps 10 --chi inf --iterations 4500 --max-seconds 172800
+pair chiinf_W1_s3 --seed 3 --wm W1 --chi inf
+pair noshape_wm10_W1_s2 --seed 2 --wm W1 --wm-steps 10 --no-shaping
+pair noshape_wm10_W1_s3 --seed 3 --wm W1 --wm-steps 10 --no-shaping
+#pair alpha_wm10_W1_s2 --seed 2 --wm W1 --wm-steps 10 --alpha-mix
+#pair alpha_wm10_W1_s3 --seed 3 --wm W1 --wm-steps 10 --alpha-mix

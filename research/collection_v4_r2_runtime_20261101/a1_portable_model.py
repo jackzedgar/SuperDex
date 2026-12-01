@@ -15,8 +15,10 @@ def load_task_model(path):
     manifest_path=(ROOT/setting).resolve();assert manifest_path.is_relative_to(ROOT)
     manifest=json.loads(manifest_path.read_text());assert manifest['status']=='complete' and manifest['mujoco_version']==mujoco.__version__
     relative=str(path.relative_to(ROOT));rows=[r for r in manifest['tasks'] if r['source_task_path']==relative];assert len(rows)==1
-    row=rows[0];assert row['numeric_model_arrays_bitwise_equal']>400 and row['three_phase_forward_max_difference']<=1e-10
-    assert sha(path/'scene.xml')==row['source_xml_sha256'] and sha(path/'reference.npz')==row['source_reference_sha256']
+    row=rows[0]
+    if row.get('numeric_model_arrays_bitwise_equal') is not None:assert row['numeric_model_arrays_bitwise_equal']>400 and row['three_phase_forward_max_difference']<=1e-10  # None: rebuilt row (pro5000 manifest)
+    assert row.get('source_xml_sha256') is None or sha(path/'scene.xml')==row['source_xml_sha256']
+    assert sha(path/'reference.npz')==row['source_reference_sha256']
     binary=(ROOT/row['compiled_file']).resolve();assert binary.is_relative_to(ROOT)
     assert sha(binary)==row['compiled_sha256'] and binary.stat().st_size==row['compiled_bytes']
     return mujoco.MjModel.from_binary_path(str(binary))

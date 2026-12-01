@@ -1,0 +1,2 @@
+0|s2_superdex.py --run fastwide_obj3_v5wm20_pro_s5 |fastwide_obj3_v5wm20_at_sim25_pro_s3|--seed 3 --sim-steps 2.5
+1|s2_superdex.py --run fastwide_obj3_v5wm20_pro_s6 |fastwide_obj3_v5wm20_at_ema998_pro_s3|--seed 3 --policy-ema 0.998

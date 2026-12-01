@@ -2,7 +2,7 @@
 import argparse,concurrent.futures,gzip,hashlib,json,tarfile,time,urllib.request,shutil
 from pathlib import Path
 import numpy as np
-from a1_data_sources import ROOT,RUN,SOURCES,tree,fetch,write
+from a1_data_sources import ROOT,RUN,SOURCES,HF,tree,fetch,write
 class DigestStream:
     def __init__(self,src):self.src=src;self.sha=hashlib.sha256();self.size=0
     def read(self,n=-1):
@@ -14,7 +14,7 @@ def collect(entry):
     if dest.exists() and receipt.exists():
         r=json.loads(receipt.read_text());assert r['source_sha256']==entry['lfs']['oid']
         assert hashlib.sha256(dest.read_bytes()).hexdigest()==r['packet_sha256'];return r
-    url=f'https://huggingface.co/datasets/{repo}/resolve/{rev}/{entry["path"]}'
+    url=f'{HF}/datasets/{repo}/resolve/{rev}/{entry["path"]}'
     for attempt in range(3):
         start=time.monotonic()
         try:

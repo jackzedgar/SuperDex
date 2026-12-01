@@ -1,0 +1,8 @@
+0|--run s3_v3_S10/W1gzT750_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s1|--seed 1 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+1|--run s3_v3_S10/W1gzT750_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s2|--seed 2 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+2|--run s3_v3_S10/W1gzT750_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s3|--seed 3 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+3|--run s3_v3_S10/W1gzT750_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s4|--seed 4 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+4|--run s3_v3_S60/W1gzT750_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s5|--seed 5 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+5|--run s3_v3_S60/W1gzT750_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s6|--seed 6 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+6|--run s3_v3_S60/W1gzT750_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s7|--seed 7 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber
+7|--run s3_v3_S60/W1gzT750_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_wmgh_pro_s8|--seed 8 --policy-steps 3 --policy-ema 0.998 --max-gpu-hours 1.7 --wm-gate --wm-loss huber

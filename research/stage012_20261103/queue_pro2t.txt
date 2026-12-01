@@ -1,0 +1,8 @@
+1|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4800_pro_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_plr25_pro_s1|--seed 1 --policy-steps 3 --policy-ema 0.998 --policy-lr 2.5e-4 --max-gpu-hours 1.7
+2|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s5 |fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s9|--seed 9 --policy-steps 3 --policy-ema 0.998 --iterations 4200 --max-gpu-hours 1.7
+3|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4800_pro_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_plr25_pro_s2|--seed 2 --policy-steps 3 --policy-ema 0.998 --policy-lr 2.5e-4 --max-gpu-hours 1.7
+0|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s6 |fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s10|--seed 10 --policy-steps 3 --policy-ema 0.998 --iterations 4200 --max-gpu-hours 1.7
+4|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4800_pro_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_plr25_pro_s3|--seed 3 --policy-steps 3 --policy-ema 0.998 --policy-lr 2.5e-4 --max-gpu-hours 1.7
+5|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s7 |fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s11|--seed 11 --policy-steps 3 --policy-ema 0.998 --iterations 4200 --max-gpu-hours 1.7
+6|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4800_pro_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_plr25_pro_s4|--seed 4 --policy-steps 3 --policy-ema 0.998 --policy-lr 2.5e-4 --max-gpu-hours 1.7
+7|s2_superdex.py --run fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s8 |fastwide_obj3_v5wm20_at_ps3_ema998_it4200_pro_s12|--seed 12 --policy-steps 3 --policy-ema 0.998 --iterations 4200 --max-gpu-hours 1.7

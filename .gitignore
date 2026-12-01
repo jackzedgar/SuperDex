@@ -13,3 +13,6 @@ credentials.json
 credentials*.json
 client_secret*.json
 *.token
+
+# macOS
+.DS_Store

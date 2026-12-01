@@ -19,6 +19,29 @@ from a1_world_model import CONTEXT, control_context
 DR_FIELDS = ["body_mass", "body_inertia", "body_ipos", "body_iquat", "geom_friction", "actuator_gainprm", "actuator_biasprm"]
 DERIVED_FIELDS = ["body_subtreemass", "body_invweight0", "dof_invweight0"]
 
+# Stage 4 (2026-11-26, s2_superdex --host-tables, E2-all at 1,425 tasks): build each task's DR field table and context table
+# (2,051 rows each, read only by reset_worlds: ~15 GB of device memory at 1,425 tasks) in pinned host memory instead.
+HOST_TABLES = False
+_HOST_KEEP = []
+
+
+def host_mapped(x):
+    """A CUDA tensor over pinned host memory holding a copy of x (zero-copy through unified addressing): kernels and captured
+    graphs read it over PCIe, no device memory is used, the values are bit-identical. The buffer lives as long as the process."""
+    x = torch.as_tensor(x).contiguous()
+    dt = {torch.float32: wp.float32, torch.float64: wp.float64, torch.int64: wp.int64, torch.int32: wp.int32}[x.dtype]
+    h = wp.empty(tuple(x.shape), dtype=dt, device="cpu", pinned=True)
+    wp.to_torch(h).copy_(x)
+    d = wp.array(ptr=h.ptr, dtype=dt, shape=tuple(x.shape), device="cuda:0")
+    _HOST_KEEP.append((h, d))
+    t = wp.to_torch(d)
+    assert t.is_cuda and t.data_ptr() == h.ptr
+    return t
+
+
+def _table(x, device):
+    return host_mapped(x) if HOST_TABLES else torch.tensor(x, device=device)
+
 
 _WP_STREAMS = {}
 
@@ -174,8 +197,8 @@ class BatchedTaskEnv:
             getattr(m, name)[:] = value
         d = mujoco.MjData(m)
         mujoco.mj_setConst(m, d)
-        self.context_table = torch.tensor(np.stack(contexts), device=self.device)
-        self.field_table = {k: torch.tensor(np.stack(v), device=self.device) for k, v in rows.items()}
+        self.context_table = _table(np.stack(contexts), self.device)
+        self.field_table = {k: _table(np.stack(v), self.device) for k, v in rows.items()}
 
         d.qpos[:] = t.raw["qpos"][0]
         d.qvel[:] = t.raw["qvel"][0]
